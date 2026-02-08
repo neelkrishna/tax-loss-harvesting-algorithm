@@ -1,0 +1,354 @@
+{
+  "sims": {
+    "sim_mle3dt5q_5j78qs": {
+      "id": "sim_mle3dt5q_5j78qs",
+      "name": "init",
+      "createdAt": "2026-02-08T18:44:08.798Z",
+      "startDate": "2026-02-08",
+      "endDate": "2026-11-05",
+      "lastSimulatedDate": "2026-02-08",
+      "config": {
+        "initialCash": 1000000,
+        "horizonMonths": 9,
+        "lossThresholdPct": 0.05,
+        "maxPositions": 12,
+        "cashReservePct": 0.02,
+        "monthlyContribution": 0,
+        "volatilityProfile": "balanced",
+        "allowFractional": true,
+        "useRealPrices": true
+      },
+      "universe": [
+        "AAPL",
+        "MSFT",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "NVDA",
+        "JPM",
+        "JNJ",
+        "XOM",
+        "PG",
+        "UNH",
+        "HD",
+        "V",
+        "MA",
+        "AVGO",
+        "LLY",
+        "COST",
+        "PEP",
+        "ADBE",
+        "CRM",
+        "ORCL",
+        "TMO",
+        "CSCO",
+        "ABBV",
+        "KO",
+        "INTC",
+        "NFLX",
+        "MRK",
+        "WMT",
+        "BAC",
+        "PFE",
+        "DIS",
+        "CVX",
+        "AMD",
+        "QCOM",
+        "TXN",
+        "SPY",
+        "IVV",
+        "VOO",
+        "IWM",
+        "QQQ",
+        "DIA",
+        "VGT",
+        "VTV",
+        "IJR",
+        "VTI",
+        "SCHB",
+        "VXUS"
+      ],
+      "selectedTickers": [
+        "WMT",
+        "AVGO",
+        "AMZN",
+        "UNH",
+        "XOM",
+        "ADBE",
+        "ORCL",
+        "IJR",
+        "INTC",
+        "NVDA",
+        "PEP",
+        "TMO"
+      ],
+      "cash": 20000,
+      "lots": [
+        {
+          "ticker": "WMT",
+          "shares": 366.21823617339317,
+          "costBasis": 223,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "AVGO",
+          "shares": 516.8776371308018,
+          "costBasis": 158,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "AMZN",
+          "shares": 749.2354740061163,
+          "costBasis": 109,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "UNH",
+          "shares": 474.80620155038764,
+          "costBasis": 172,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "XOM",
+          "shares": 1384.180790960452,
+          "costBasis": 59,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "ADBE",
+          "shares": 494.949494949495,
+          "costBasis": 165,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "ORCL",
+          "shares": 414.5516074450085,
+          "costBasis": 197,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "IJR",
+          "shares": 352.0114942528736,
+          "costBasis": 232,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "INTC",
+          "shares": 983.9357429718876,
+          "costBasis": 83,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "NVDA",
+          "shares": 537.280701754386,
+          "costBasis": 152,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "PEP",
+          "shares": 1540.880503144654,
+          "costBasis": 53,
+          "buyDate": "2026-02-08"
+        },
+        {
+          "ticker": "TMO",
+          "shares": 633.0749354005168,
+          "costBasis": 129,
+          "buyDate": "2026-02-08"
+        }
+      ],
+      "trades": [
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "WMT",
+          "shares": 366.21823617339317,
+          "price": 223,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "AVGO",
+          "shares": 516.8776371308018,
+          "price": 158,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "AMZN",
+          "shares": 749.2354740061163,
+          "price": 109,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "UNH",
+          "shares": 474.80620155038764,
+          "price": 172,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "XOM",
+          "shares": 1384.180790960452,
+          "price": 59,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "ADBE",
+          "shares": 494.949494949495,
+          "price": 165,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "ORCL",
+          "shares": 414.5516074450085,
+          "price": 197,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "IJR",
+          "shares": 352.0114942528736,
+          "price": 232,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "INTC",
+          "shares": 983.9357429718876,
+          "price": 83,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "NVDA",
+          "shares": 537.280701754386,
+          "price": 152,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "PEP",
+          "shares": 1540.880503144654,
+          "price": 53,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        },
+        {
+          "date": "2026-02-08",
+          "action": "BUY",
+          "ticker": "TMO",
+          "shares": 633.0749354005168,
+          "price": 129,
+          "proceeds": -81666.66666666667,
+          "reason": "Initial allocation"
+        }
+      ],
+      "values": [
+        {
+          "date": "2026-02-08",
+          "totalValue": 1000000,
+          "sp500Value": 1000000,
+          "cash": 20000,
+          "equity": 980000
+        }
+      ],
+      "prices": {
+        "WMT": 223,
+        "AVGO": 158,
+        "AMZN": 109,
+        "UNH": 172,
+        "XOM": 59,
+        "ADBE": 165,
+        "ORCL": 197,
+        "IJR": 232,
+        "INTC": 83,
+        "NVDA": 152,
+        "PEP": 53,
+        "TMO": 129
+      },
+      "indexStartPrice": 4000,
+      "indexPrice": 4000,
+      "rngStates": {},
+      "betas": {
+        "AAPL": 1.064775,
+        "MSFT": 1.338415,
+        "AMZN": 1.302795,
+        "GOOGL": 1.323475,
+        "META": 1.24148,
+        "NVDA": 0.86051,
+        "JPM": 1.34383,
+        "JNJ": 0.913005,
+        "XOM": 1.168795,
+        "PG": 1.0626,
+        "UNH": 1.07811,
+        "HD": 0.859005,
+        "V": 1.263485,
+        "MA": 1.060215,
+        "AVGO": 1.03054,
+        "LLY": 1.20562,
+        "COST": 1.28468,
+        "PEP": 1.13197,
+        "ADBE": 1.324325,
+        "CRM": 0.854435,
+        "ORCL": 1.145735,
+        "TMO": 1.060395,
+        "CSCO": 1.305265,
+        "ABBV": 1.1962899999999999,
+        "KO": 1.293675,
+        "INTC": 0.868915,
+        "NFLX": 1.142285,
+        "MRK": 0.919675,
+        "WMT": 0.897115,
+        "BAC": 1.327265,
+        "PFE": 1.0226899999999999,
+        "DIS": 1.151955,
+        "CVX": 1.18598,
+        "AMD": 1.017145,
+        "QCOM": 1.017605,
+        "TXN": 1.041345,
+        "SPY": 0.956545,
+        "IVV": 1.24776,
+        "VOO": 1.069235,
+        "IWM": 0.98878,
+        "QQQ": 1.27489,
+        "DIA": 1.2186249999999998,
+        "VGT": 1.25381,
+        "VTV": 1.122335,
+        "IJR": 0.94716,
+        "VTI": 0.95805,
+        "SCHB": 1.275405,
+        "VXUS": 1.151455
+      },
+      "washSales": {},
+      "metrics": {
+        "realizedLosses": 0,
+        "realizedGains": 0
+      },
+      "lastContributionDate": null
+    }
+  }
+}

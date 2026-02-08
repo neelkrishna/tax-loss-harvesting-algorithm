@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harvest Lab — Tax Loss Harvesting Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">HL</div>
+          <div>
+            <div class="brand-name">Harvest Lab</div>
+            <div class="brand-sub">Tax-loss harvesting simulator</div>
+          </div>
+        </div>
+
+        <div class="section-title">Active simulations</div>
+        <div id="simList" class="sim-list"></div>
+
+        <button id="newSimBtn" class="btn secondary full">New simulation</button>
+
+        <div class="sidebar-note">
+          <strong>Data source</strong>
+          <p>
+            By default the engine uses a correlated return model. Toggle “Use real prices” to
+            fetch public daily data.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Portfolio intelligence</div>
+            <h1>Tax-loss harvesting control room</h1>
+          </div>
+          <div class="top-actions">
+            <button id="runNowBtn" class="btn primary">Run to now</button>
+            <button id="fastForwardBtn" class="btn ghost">Fast-forward 30 days</button>
+          </div>
+        </header>
+
+        <section id="emptyState" class="panel empty-state">
+          <h2>Create your first simulation</h2>
+          <p>
+            Start with a cash amount, set a horizon, and the simulator will step through
+            daily trades and harvestable losses. Your simulations persist on the server so
+            you can check back later.
+          </p>
+          <button class="btn primary" id="emptyCreateBtn">Start simulation</button>
+        </section>
+
+        <section id="createPanel" class="panel create-panel hidden">
+          <div class="panel-header">
+            <h2>New simulation</h2>
+            <button id="closeCreateBtn" class="btn ghost">Close</button>
+          </div>
+          <form id="createForm" class="form-grid">
+            <label>
+              Simulation name
+              <input type="text" name="name" placeholder="High-net-worth demo" />
+            </label>
+            <label>
+              Initial cash
+              <input type="number" name="initialCash" value="1000000" min="1000" step="1000" />
+            </label>
+            <label>
+              Time horizon (months)
+              <input type="number" name="horizonMonths" value="9" min="1" max="60" />
+            </label>
+            <label>
+              Harvest loss threshold (%)
+              <input type="number" name="lossThresholdPct" value="5" min="1" max="20" />
+            </label>
+            <label>
+              Max positions
+              <input type="number" name="maxPositions" value="12" min="4" max="30" />
+            </label>
+            <label>
+              Cash reserve (%)
+              <input type="number" name="cashReservePct" value="2" min="0" max="20" />
+            </label>
+            <label>
+              Monthly contribution
+              <input type="number" name="monthlyContribution" value="0" min="0" step="500" />
+            </label>
+            <label>
+              Volatility profile
+              <select name="volatilityProfile">
+                <option value="conservative">Conservative</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="aggressive">Aggressive</option>
+              </select>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="allowFractional" checked />
+              Allow fractional shares
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="useRealPrices" />
+              Use real prices (public API)
+            </label>
+
+            <button class="btn primary" type="submit">Launch simulation</button>
+          </form>
+        </section>
+
+        <section id="overviewPanel" class="panel overview hidden">
+          <div class="panel-header">
+            <div>
+              <h2 id="simTitle">Simulation</h2>
+              <div id="simMeta" class="meta"></div>
+            </div>
+            <div class="panel-actions">
+              <button id="exportBtn" class="btn ghost">Export JSON</button>
+              <button id="deleteBtn" class="btn danger">Delete</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Portfolio value vs S&P 500</h3>
+                <p>Daily snapshots based on your configured horizon.</p>
+              </div>
+              <div class="legend">
+                <span class="dot primary"></span> Portfolio
+                <span class="dot accent"></span> S&P 500
+              </div>
+            </div>
+            <canvas id="valueChart" width="900" height="280"></canvas>
+          </div>
+
+          <div class="grid-two">
+            <div class="table-card">
+              <div class="table-header">
+                <h3>Holdings</h3>
+                <p id="holdingsMeta">Positions and market value.</p>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Shares</th>
+                    <th>Avg cost</th>
+                    <th>Price</th>
+                    <th>Value</th>
+                    <th>P/L</th>
+                  </tr>
+                </thead>
+                <tbody id="holdingsTable"></tbody>
+              </table>
+            </div>
+
+            <div class="table-card">
+              <div class="table-header">
+                <h3>Recent trades</h3>
+                <p>Automatic harvesting activity.</p>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Action</th>
+                    <th>Ticker</th>
+                    <th>Shares</th>
+                    <th>Price</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="tradesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
